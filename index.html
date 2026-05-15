@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Colegio de Logopedas de Extremadura · Propuesta formativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f3f6f8;
+      --line:#dbe4ec;
+      --ink:#111c3b;
+      --muted:#6d7b95;
+      --muted2:#9ba9bf;
+      --primary:#4f9cb7;
+      --primary-dark:#3f8ca7;
+      --card:#ffffff;
+      --soft:#eef4f8;
+      --radius:20px;
+      --max:1280px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;overflow:hidden}
+    body{
+      font-family:Manrope,system-ui,sans-serif;
+      color:var(--ink);
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px),
+        var(--bg);
+      background-size:64px 64px,64px 64px,auto;
+    }
+
+    .app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:var(--max);margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));gap:10px}
+
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:118px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 0 auto}
+    .brand img{height:46px;width:auto;display:block}
+    .brand-logo{height:126px;width:auto;display:block}
+    .brand .sep{width:1px;height:82px;background:#cfd9e6}
+    .brand small{letter-spacing:.11em;font-weight:700;color:#8495ad;white-space:nowrap;font-size:14px}
+
+    .tabs{display:flex;gap:8px;overflow:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{border:1px solid #cfdbe8;background:#f8fbfe;color:#516181;border-radius:999px;padding:9px 14px;font-weight:700;white-space:nowrap;cursor:pointer;font-size:14px}
+    .tab.active{background:linear-gradient(120deg,var(--primary),#6fb7aa);color:white;border-color:transparent;box-shadow:0 8px 18px rgba(79,156,183,.23)}
+
+    .viewport{position:relative;overflow:hidden;border:1px solid #d6e1ec;border-radius:24px;background:rgba(255,255,255,.7);backdrop-filter:blur(2px)}
+    .slides{height:100%;display:flex;transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+    .slide{min-width:100%;height:100%;padding:20px 22px;overflow:auto}
+    .slide::-webkit-scrollbar{width:8px}.slide::-webkit-scrollbar-thumb{background:#d4deea;border-radius:999px}
+
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid #d2deeb;background:#f4f8fc;color:#6c7d98;font-weight:700;font-size:13px}
+    .dot{width:8px;height:8px;border-radius:50%;background:#6cb4ca}
+
+    h1,h2,h3,h4,p{margin:0}
+    h1{font-size:clamp(2rem,5vw,4.3rem);line-height:1.03;letter-spacing:-.03em}
+    h2{font-size:clamp(1.8rem,4.1vw,3.3rem);line-height:1.06;letter-spacing:-.02em}
+    h3{font-size:clamp(1.25rem,2.4vw,2rem);line-height:1.2}
+    .accent{color:#58abc7}
+    .lead{margin-top:16px;color:var(--muted);font-size:clamp(1.05rem,1.7vw,1.9rem);line-height:1.45;max-width:34ch}
+    .muted{color:var(--muted)}
+
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:center;height:100%}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .btn{padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;cursor:pointer;border:none}
+    .btn.primary{background:var(--primary);color:#fff;box-shadow:0 10px 20px rgba(79,156,183,.24)}
+    .btn.ghost{border:1px solid #c9d5e3;background:transparent;color:#5f7090}
+    .kpis{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid #d8e2ec;justify-content:center}
+    .kpi{min-width:150px;text-align:center}
+    .kpi b{display:block;font-size:clamp(1.5rem,2.2vw,2.2rem)}
+    .kpi span{font-size:14px;color:#8090ab;font-weight:700}
+
+    .heroimg{position:relative}
+    .heroimg img{width:100%;height:min(58vh,520px);object-fit:cover;object-position:62% center;border-radius:20px;display:block;box-shadow:0 16px 30px rgba(17,38,72,.15)}
+    .float{position:absolute;left:-14px;bottom:-16px;background:white;border:1px solid #dbe5ef;border-radius:14px;padding:10px 12px;box-shadow:0 12px 24px rgba(24,45,78,.13)}
+    .float b{display:block;font-size:18px}
+    .float span{font-size:13px;color:#95a5bd;font-weight:700}
+
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .slide-model .split{min-height:100%;align-items:center}
+    .subtitle{margin-top:12px;color:#647492;font-size:clamp(1rem,1.7vw,1.55rem);line-height:1.42}
+    .roadmap{display:grid;gap:14px;margin-top:14px}
+    .roadline{height:10px;border-radius:999px;background:linear-gradient(90deg,#d9e4ef 0%,#4f9cb7 24%,#58abc7 52%,#76b8a6 100%)}
+    .milestones{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .mile{background:#fff;border:1px solid #d8e3ee;border-radius:14px;padding:12px 12px 10px;box-shadow:0 8px 18px rgba(19,41,74,.08)}
+    .mile .tag{font-size:11px;font-weight:800;color:#6f82a1;letter-spacing:.06em}
+    .mile h4{margin-top:6px;font-size:16px;line-height:1.2}
+    .mile p{margin-top:6px;font-size:13px;line-height:1.4;color:#6b7b96}
+    .mile ul{margin:8px 0 0 16px;padding:0;color:#415473;font-size:13px;line-height:1.4}
+    .examples-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .example-card{background:#fff;border:1px solid #d8e3ed;border-radius:14px;padding:12px;box-shadow:0 8px 16px rgba(17,38,72,.08)}
+    .example-card b{display:block;color:#3f8ca7;font-size:13px}
+    .example-card p{margin-top:6px;color:#5f7090;font-size:13px;line-height:1.4}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .compare .col{background:#fff;border:1px solid #d8e3ed;border-radius:14px;padding:12px}
+    .compare h5{margin:0;color:#5f7090;font-size:12px;letter-spacing:.06em}
+    .compare ul{margin:8px 0 0 16px;padding:0;color:#425575;font-size:13px;line-height:1.4}
+    .switcher{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .switch-btn{border:1px solid #cfdbe8;background:#f8fbfe;color:#516181;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:13px}
+    .switch-btn.active{background:#4f9cb7;color:#fff;border-color:#4f9cb7}
+    .switch-panel{display:none;margin-top:10px;background:#fff;border:1px solid #d8e3ed;border-radius:14px;padding:12px}
+    .switch-panel.active{display:block}
+    .deliverables{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .deliverable{background:linear-gradient(180deg,#ffffff,#f6fbff);border:1px solid #d7e4f0;border-radius:14px;padding:12px}
+    .deliverable b{display:block;color:#3f8ca7}
+    .deliverable span{display:block;margin-top:6px;font-size:13px;color:#5f7090}
+
+    .timeline{display:grid;gap:12px;margin-top:18px}
+    .itinerary-merged{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
+    .itinerary-side{display:grid;gap:10px}
+    .itinerary-accordion{display:grid;gap:8px}
+    .itinerary-accordion details{background:#fff;border:1px solid #d8e3ed;border-radius:12px;padding:10px 12px}
+    .itinerary-accordion .sumline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .itinerary-accordion .sumline .step{margin-left:0}
+    .itinerary-accordion p{margin:8px 0 0;color:#5f7090;font-size:14px;line-height:1.45}
+    .tcard{background:#fff;border:1px solid #d5e0ea;border-radius:16px;padding:16px}
+    .badge{display:inline-flex;padding:4px 10px;border-radius:999px;background:#edf5f8;color:#4c95b0;font-weight:800;font-size:13px}
+    .step{color:#bfccdc;font-weight:800;margin-left:10px;font-size:14px}
+    .tcard h3{margin-top:8px}
+    .tcard p{margin-top:6px;color:#657593;line-height:1.4;font-size:15px}
+
+    .panel{background:#fff;border:1px solid #d5e0ea;border-radius:16px;padding:14px}
+    .bars{margin-top:12px;display:grid;gap:8px}
+    .bar{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+    .track{height:8px;background:#dce4ee;border-radius:99px;overflow:hidden}
+    .fill{height:100%;background:#59a7c2}
+    .bar label{color:#8b9bb2;font-weight:700;font-size:13px}
+
+    .accordion{display:grid;gap:8px}
+    details.item{background:#fff;border:1px solid #d8e3ed;border-radius:14px;padding:12px 14px}
+    summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    summary::-webkit-details-marker{display:none}
+    .num{color:#b8c6d9;font-weight:800;margin-right:10px}
+    .title{font-size:clamp(1.05rem,1.8vw,1.5rem);font-weight:800}
+    .desc{margin-top:2px;color:#8090ab;font-size:clamp(.92rem,1.4vw,1.1rem)}
+    .more{margin-top:8px;color:#60718e;font-size:clamp(.95rem,1.35vw,1.05rem);line-height:1.45}
+
+    .contents-list{margin-top:12px;display:grid;gap:10px}
+    .block{display:grid;grid-template-columns:54px 1fr 22px;gap:12px;padding:12px;border:1px solid #d4dfeb;border-radius:14px;background:#fff}
+    .index{font-size:40px;font-weight:800;color:#d4dce8;line-height:1}
+    .meta{display:flex;gap:8px;align-items:center;color:#c0cddd;font-weight:700;font-size:13px}
+    .block h4{margin-top:4px;font-size:clamp(1.05rem,1.9vw,1.5rem)}
+    .block p{margin-top:5px;color:#637492;font-size:clamp(.95rem,1.45vw,1.05rem);line-height:1.38}
+    .chev{color:#9db0c9;font-size:22px;align-self:center}
+
+    .speaker{display:grid;grid-template-columns:1fr 1fr;gap:18px;min-height:100%;align-items:center}
+    .photo{max-width:320px;border-radius:16px;background:#fff;border:1px solid #d8e3ed;box-shadow:0 10px 20px rgba(20,40,75,.1);padding:6px}
+    .photo img{width:100%;display:block;border-radius:12px}
+    .pill2{display:inline-flex;margin-top:12px;padding:6px 12px;border-radius:999px;border:1px solid #d2deeb;background:#f4f8fc;color:#6c7d98;font-weight:700;font-size:13px}
+    .name{margin-top:10px;font-size:clamp(2rem,3.5vw,3rem);line-height:1.08}
+    .role{margin-top:4px;color:#4f9db8;font-weight:700;font-size:clamp(1.05rem,1.7vw,1.4rem)}
+    .bio{margin-top:12px;color:#60718e;line-height:1.45;font-size:clamp(.96rem,1.35vw,1.05rem)}
+
+    .profile{background:#f4f8fc;border:1px solid #d8e3ed;border-radius:18px;padding:16px}
+    .profile h4{font-size:14px;letter-spacing:.14em;color:#94a4bb;margin-bottom:8px}
+    .profile ul{margin:0;padding-left:18px}
+    .profile li{margin:9px 0;color:#5e6e8a;font-size:clamp(.95rem,1.35vw,1.05rem)}
+    blockquote{margin:14px 0 0;border-left:3px solid #a7d0dd;padding-left:12px;color:#60718e;font-style:italic;font-size:clamp(.96rem,1.4vw,1.08rem);line-height:1.45}
+
+    .closing{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;min-height:100%}
+    .closing-main{display:grid;align-content:center;gap:10px}
+    .closing .flow{margin-top:14px;color:#6e7f9b;font-size:clamp(.95rem,1.4vw,1.15rem);font-weight:700}
+    .closing-aside{background:#fff;border:1px solid #d8e3ed;border-radius:18px;padding:16px;display:grid;align-content:space-between;gap:12px}
+    .closing-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .closing-card{background:#f4f8fc;border:1px solid #d8e3ed;border-radius:12px;padding:12px}
+    .closing-card b{display:block;font-size:18px;color:#3f8ca7}
+    .closing-card span{font-size:13px;color:#7e8fa8;font-weight:700}
+
+    .bottombar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px}
+    .progress{font-size:13px;color:#7f8fa9;font-weight:700}
+    .controls{display:flex;gap:8px}
+    .ctrl{border:1px solid #cdd9e7;background:#fff;color:#5f7090;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
+
+    @media (max-width: 980px){
+      .hero,.split,.speaker{grid-template-columns:1fr}
+      .closing{grid-template-columns:1fr}
+      .itinerary-merged{grid-template-columns:1fr}
+      .heroimg img{height:min(34vh,300px)}
+      .slide{padding:14px}
+      .topbar{flex-direction:column;align-items:stretch;gap:8px;min-height:160px}
+      .brand{justify-content:center}
+      .brand img{height:96px}
+      .brand .sep{height:68px}
+      .brand small{font-size:12px}
+      .tabs{padding-bottom:2px}
+      .kpis{gap:12px}
+      .float{position:static;margin-top:8px;display:inline-block}
+      .photo{max-width:240px}
+      .milestones{grid-template-columns:1fr 1fr}
+      .examples-grid,.deliverables,.compare{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="./assets/logo-cologex.jpg" alt="Colegio Profesional de Logopedas de Extremadura" />
+        <div class="sep"></div>
+        <small>IA · LOGOPEDIA</small>
+      </div>
+      <nav class="tabs" id="tabs"></nav>
+    </header>
+
+    <main class="viewport">
+      <div class="slides" id="slides">
+        <section class="slide" data-title="Inicio">
+          <div class="hero">
+            <div>
+              <div class="eyebrow"><span class="dot"></span>Propuesta formativa · Colegio de Logopedas de Extremadura 2026</div>
+              <h1>Aprende IA desde cero para usarla <span class="accent">en tu trabajo real.</span></h1>
+              <p class="lead">Un recorrido claro, paso a paso, pensado para logopedas que quieren aplicar la IA sin complicaciones. Todo lo importante se explica fácil y los directos se quedan grabados en diferido.</p>
+              <div class="actions">
+                <button class="btn primary" data-go="3">Ver los 3 cursos →</button>
+                <button class="btn ghost" data-go="1">Fundamentos del modelo</button>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><b>3</b><span>cursos durante el año</span></div>
+                <div class="kpi"><b>6h</b><span>en cada curso</span></div>
+                <div class="kpi"><b>Práctico</b><span>con ejemplos reales</span></div>
+              </div>
+            </div>
+            <div class="heroimg">
+              <img src="./assets/hero-matrix.png" alt="Logoped-IA" />
+              <div class="float"><b>Fácil de seguir</b><span>Directo · Tareas · Revisión</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide slide-model" data-title="Fundamentos">
+          <div class="split">
+            <div>
+              <div class="eyebrow">FUNDAMENTOS DEL PROGRAMA ANUAL</div>
+              <h2 style="margin-top:10px">Lo que tendrás claro antes de empezar.</h2>
+              <p class="subtitle">Aquí explicamos, en fácil, cómo vamos a trabajar los 3 cursos y qué reglas seguimos para usar IA de forma útil y segura.</p>
+              <div class="panel bars">
+                <div class="bar"><div class="track"><div class="fill" style="width:100%"></div></div><label>Explicado paso a paso</label></div>
+                <div class="bar"><div class="track"><div class="fill" style="width:95%"></div></div><label>Práctica real</label></div>
+                <div class="bar"><div class="track"><div class="fill" style="width:90%"></div></div><label>Tutoriales claros</label></div>
+                <div class="bar"><div class="track"><div class="fill" style="width:92%"></div></div><label>Revisión contigo</label></div>
+              </div>
+            </div>
+            <div class="accordion">
+              <details class="item" open><summary><div><span class="num">01</span><span class="title">Sin tecnicismos</span><div class="desc">Todo se explica para quien empieza.</div></div><span>+</span></summary><div class="more">No hace falta saber de IA antes. Empezamos desde cero y con ejemplos de logopedia.</div></details>
+              <details class="item"><summary><div><span class="num">02</span><span class="title">Mismo método siempre</span><div class="desc">Directo, tareas, tutoriales y revisión.</div></div><span>+</span></summary><div class="more">Así es más fácil avanzar: entiendes, practicas, envías y mejoras con feedback.</div></details>
+              <details class="item"><summary><div><span class="num">03</span><span class="title">Uso seguro</span><div class="desc">Sabes qué hacer y qué no hacer.</div></div><span>+</span></summary><div class="more">La IA te ayuda, pero las decisiones profesionales siguen siendo tuyas.</div></details>
+              <details class="item"><summary><div><span class="num">04</span><span class="title">Para usarlo al día siguiente</span><div class="desc">Aplicación real en consulta y aula.</div></div><span>+</span></summary><div class="more">Todo lo que haces en el curso está pensado para reutilizarlo con tus casos.</div></details>
+              <details class="item"><summary><div><span class="num">05</span><span class="title">Directos grabados</span><div class="desc">Si no puedes entrar, no te lo pierdes.</div></div><span>+</span></summary><div class="more">Tendrás acceso en diferido para ver, repetir y avanzar a tu ritmo.</div></details>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-title="Ruta anual">
+          <div class="eyebrow">LÍNEA DE TIEMPO FORMATIVA</div>
+          <h2 style="margin-top:10px">Qué vas a aprender durante el año.</h2>
+          <p class="subtitle">Este es el camino completo: empezar desde cero, practicar con ejemplos reales y terminar con materiales listos para usar.</p>
+          <div class="roadmap">
+            <div class="roadline"></div>
+            <div class="milestones">
+              <article class="mile">
+                <div class="tag">HITO 01</div>
+                <h4>Antes de arrancar</h4>
+                <p>Dejar claras las bases.</p>
+                <ul><li>Qué es la IA</li><li>Qué no hace la IA</li><li>Cómo trabajaremos</li></ul>
+              </article>
+              <article class="mile">
+                <div class="tag">HITO 02</div>
+                <h4>Curso 1 · Empezar bien</h4>
+                <p>Primeros pasos sin miedo.</p>
+                <ul><li>Cómo dar buenas instrucciones</li><li>Objetivos y anamnesis</li><li>Revisión inicial</li></ul>
+              </article>
+              <article class="mile">
+                <div class="tag">HITO 03</div>
+                <h4>Curso 2 · Crear materiales</h4>
+                <p>Trabajo práctico con tus casos.</p>
+                <ul><li>Materiales y actividades</li><li>Informes claros para familias</li><li>Videojuegos terapéuticos sencillos</li></ul>
+              </article>
+              <article class="mile">
+                <div class="tag">HITO 04</div>
+                <h4>Curso 3 · Cerrar y aplicar</h4>
+                <p>Tu sistema personal de trabajo.</p>
+                <ul><li>Uso responsable</li><li>Plan personal</li><li>Bibliografía y recursos de apoyo</li></ul>
+              </article>
+              <article class="mile">
+                <div class="tag">HITO 05</div>
+                <h4>Después del curso</h4>
+                <p>Lo que te llevas de verdad.</p>
+                <ul><li>Materiales listos para usar</li><li>Plantillas reutilizables</li><li>Grabaciones para repasar</li></ul>
+              </article>
+            </div>
+          </div>
+          <div class="deliverables">
+            <div class="deliverable"><b>Lo que te llevas del Curso 1</b><span>Plantillas listas para anamnesis, objetivos y primeras sesiones.</span></div>
+            <div class="deliverable"><b>Lo que te llevas del Curso 2</b><span>Materiales terapéuticos, informes claros y actividades personalizadas.</span></div>
+            <div class="deliverable"><b>Lo que te llevas del Curso 3</b><span>Plan anual, guía de uso responsable y recursos para seguir mejorando.</span></div>
+          </div>
+        </section>
+
+        <section class="slide" data-title="Curso 1">
+          <div class="eyebrow">ITINERARIO FORMATIVO</div>
+          <h2 style="margin-top:10px">Curso 1 (6 horas) · Empezar desde cero</h2>
+          <p class="subtitle">Aquí empiezas sin complicarte: clase en directo, tareas sencillas, tutoriales claros y revisión contigo. El directo queda grabado.</p>
+          <p class="muted" style="margin-top:10px;max-width:85ch">En este primer curso dejamos claro cómo se va a trabajar todo el año: qué actividades vas a hacer, cómo se entregan en Moodle y cómo se corrigen para que te sirvan en tu práctica diaria.</p>
+          <p class="muted" style="margin-top:8px;max-width:85ch"><strong>Base del curso:</strong> qué es y qué no es la IA en logopedia y primeros ejemplos reales para evaluar, intervenir y comunicar mejor.</p>
+          <p class="muted" style="margin-top:8px;max-width:85ch"><strong>Qué se da en este curso:</strong> cómo usar IA por primera vez, cómo pedirle bien las cosas, plantillas para anamnesis y objetivos, y forma fácil de trabajo en Moodle.</p>
+          <p class="muted" style="margin-top:8px;max-width:85ch"><strong>Temario Curso 1:</strong> 1) qué es y qué no es IA en logopedia, 2) uso seguro en consulta y aula, 3) instrucciones base paso a paso, 4) primeras tareas guiadas, 5) revisión en directo de casos.</p>
+          <div class="examples-grid">
+            <article class="example-card"><b>Ejemplo real 1</b><p>Crear una ficha de anamnesis clara en menos tiempo, con campos bien ordenados.</p></article>
+            <article class="example-card"><b>Ejemplo real 2</b><p>Generar objetivos terapéuticos por niveles para distintos perfiles de paciente.</p></article>
+            <article class="example-card"><b>Ejemplo real 3</b><p>Preparar una guía breve para familias con lenguaje sencillo y útil.</p></article>
+          </div>
+          <div class="itinerary-merged">
+            <div class="timeline">
+              <article class="tcard">
+                <h3>Secuencia del Curso 1</h3>
+                <p style="margin-top:8px">Saldrás del primer curso sabiendo qué hacer en cada paso y con tus primeras plantillas listas para usar.</p>
+                <div class="kpis" style="margin-top:12px;padding-top:10px">
+                  <div class="kpi"><b style="color:var(--primary)">6h</b><span>curso completo</span></div>
+                  <div class="kpi"><b style="color:var(--primary)">1</b><span>directo principal</span></div>
+                  <div class="kpi"><b style="color:var(--primary)">+Revisión</b><span>en directo</span></div>
+                </div>
+              </article>
+              <div class="itinerary-accordion">
+                <details open>
+                  <summary>
+                    <div class="sumline"><span class="badge">Vídeo en directo</span><span class="step">01 / 03</span></div>
+                    <strong>Explicación aplicada del módulo</strong>
+                  </summary>
+                  <p>Clase en vivo con ejemplos reales. Si no puedes asistir, la tienes grabada en diferido.</p>
+                </details>
+                <details>
+                  <summary>
+                    <div class="sumline"><span class="badge">Tareas + tutoriales</span><span class="step">02 / 03</span></div>
+                    <strong>Trabajo práctico en Moodle</strong>
+                  </summary>
+                  <p>Tareas por niveles, tutoriales de apoyo y envío de ejercicios para ganar autonomía. Los tutoriales son clave para avanzar con seguridad y sin bloqueos.</p>
+                </details>
+                <details>
+                  <summary>
+                    <div class="sumline"><span class="badge">Revisión en directo</span><span class="step">03 / 03</span></div>
+                    <strong>Corrección y mejora de producción</strong>
+                  </summary>
+                  <p>Revisión de tareas con mejoras claras para que te vayas con confianza.</p>
+                </details>
+              </div>
+            </div>
+            <aside class="itinerary-side">
+              <div class="panel">
+                <div class="kpis" style="margin-top:0;padding-top:0;border-top:0;justify-content:flex-start">
+                  <div class="kpi"><b style="color:var(--primary)">Página 1</b><span>Curso 1</span></div>
+                  <div class="kpi"><b style="color:var(--primary)">6h</b><span>carga total</span></div>
+                </div>
+                <p class="muted" style="font-size:14px;line-height:1.45;margin-top:6px">Este formato se repite en los 3 cursos para que avances sin perderte y con resultados reales.</p>
+              </div>
+              <article class="panel">
+                <h3 style="font-size:1.05rem">Qué se lleva el alumno</h3>
+                <p class="muted" style="font-size:14px;line-height:1.45;margin-top:8px">Te llevas plantillas, ejemplos y una forma clara de trabajar que puedes usar al día siguiente.</p>
+                <div class="compare">
+                  <div class="col">
+                    <h5>ANTES DEL CURSO</h5>
+                    <ul><li>Dudas al empezar con IA</li><li>Tiempo perdido probando</li><li>Resultados irregulares</li></ul>
+                  </div>
+                  <div class="col">
+                    <h5>DESPUÉS DEL CURSO</h5>
+                    <ul><li>Pasos claros de trabajo</li><li>Plantillas listas para usar</li><li>Más seguridad y constancia</li></ul>
+                  </div>
+                </div>
+              </article>
+              <article class="panel">
+                <h3 style="font-size:1.05rem">Por qué funciona</h3>
+                <p class="muted" style="font-size:14px;line-height:1.45;margin-top:8px">Combina directo, práctica y diferido para aprender mejor y aplicar lo aprendido en el trabajo real.</p>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="slide slide-model" data-title="Curso 2">
+          <div class="split">
+            <div>
+              <div class="eyebrow">PÁGINA 2 · CURSO 2 (6 HORAS)</div>
+              <h2 style="margin-top:10px">Curso 2 (6 horas) · Crear y adaptar materiales</h2>
+              <p class="subtitle">En este curso pasamos a producir más: materiales, actividades, informes y ejemplos prácticos. También queda grabado en diferido.</p>
+              <p class="muted" style="margin-top:10px;max-width:84ch">Aquí pasamos de empezar a hacerlo bien de forma constante: mejoramos instrucciones, reforzamos decisiones profesionales y usamos tutoriales para mantener calidad entre sesiones.</p>
+              <p class="muted" style="margin-top:8px;max-width:84ch"><strong>Base del curso:</strong> ejemplos reales de uso en el día a día: anamnesis más ágil, seguimiento de objetivos, materiales personalizados e informes comprensibles para familias.</p>
+              <p class="muted" style="margin-top:8px;max-width:84ch"><strong>Qué se da en este curso:</strong> materiales terapéuticos personalizados, actividades adaptadas, informes que entienden las familias, y creación de videojuegos terapéuticos sencillos.</p>
+              <div class="switcher" id="caseSwitcher">
+                <button class="switch-btn active" data-case="0">Caso evaluación</button>
+                <button class="switch-btn" data-case="1">Caso intervención</button>
+                <button class="switch-btn" data-case="2">Caso familia</button>
+              </div>
+              <div class="switch-panel active" data-panel="0"><strong>Evaluación:</strong> cómo organizar datos, resumir información y preparar una primera versión de informe entendible.</div>
+              <div class="switch-panel" data-panel="1"><strong>Intervención:</strong> cómo crear actividades personalizadas y propuestas de sesión adaptadas a cada objetivo.</div>
+              <div class="switch-panel" data-panel="2"><strong>Comunicación con familias:</strong> cómo traducir lenguaje técnico a explicaciones claras, útiles y respetuosas.</div>
+              <div class="panel bars">
+                <div class="bar"><div class="track"><div class="fill" style="width:100%"></div></div><label>Directo aplicado</label></div>
+                <div class="bar"><div class="track"><div class="fill" style="width:90%"></div></div><label>Tareas</label></div>
+                <div class="bar"><div class="track"><div class="fill" style="width:80%"></div></div><label>Tutoriales</label></div>
+                <div class="bar"><div class="track"><div class="fill" style="width:90%"></div></div><label>Revisión en directo</label></div>
+              </div>
+            </div>
+            <div class="accordion">
+              <details class="item" open><summary><div><span class="num">01</span><span class="title">Vídeo en directo</span><div class="desc">Demostración de casos y toma de decisiones profesionales.</div></div><span>+</span></summary><div class="more">Sesión principal orientada a resolver situaciones reales de consulta y aula.</div></details>
+              <details class="item"><summary><div><span class="num">02</span><span class="title">Tareas en Moodle</span><div class="desc">Práctica guiada con entregas y plantillas.</div></div><span>+</span></summary><div class="more">Cada participante crea material propio con objetivos claros y fáciles de revisar.</div></details>
+              <details class="item"><summary><div><span class="num">03</span><span class="title">Tutoriales paso a paso</span><div class="desc">Para avanzar sin atascarte.</div></div><span>+</span></summary><div class="more">Son guías claras para que puedas repetir el proceso en casa y hacerlo cada vez mejor.</div></details>
+              <details class="item"><summary><div><span class="num">04</span><span class="title">Revisión en directo</span><div class="desc">Corrección compartida y mejora.</div></div><span>+</span></summary><div class="more">Revisamos tareas e instrucciones para que puedas aplicarlo con seguridad en tu trabajo.</div></details>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-title="Curso 3">
+          <div class="closing">
+            <div>
+              <div class="eyebrow">PÁGINA 3 · CURSO 3 (6 HORAS)</div>
+              <h2 style="margin-top:12px">Curso 3 (6 horas) · Cerrar con seguridad</h2>
+              <p class="subtitle">Último curso del año: ordenamos todo lo aprendido para que lo uses con seguridad en consulta y aula. También disponible en diferido.</p>
+              <p class="muted" style="margin-top:10px;max-width:85ch">El cierre anual integra todo lo trabajado: producción propia revisada, mejora de flujos de trabajo y un plan concreto de implementación para sostener resultados más allá del curso.</p>
+              <p class="muted" style="margin-top:8px;max-width:85ch"><strong>Base del curso:</strong> uso responsable de IA con límites claros: la herramienta ayuda, pero no diagnostica ni sustituye al logopeda.</p>
+              <p class="muted" style="margin-top:8px;max-width:85ch"><strong>Qué se da en este curso:</strong> reglas sencillas para usar IA sin riesgos, cuándo no usarla, cómo revisar bibliografía útil y cómo dejar tu plan de trabajo anual cerrado.</p>
+              <div class="examples-grid">
+                <article class="example-card"><b>Bibliografía útil</b><p>Qué leer y cómo filtrar fuentes fiables sin perder tiempo.</p></article>
+                <article class="example-card"><b>Checklist de seguridad</b><p>Lista práctica para revisar cada material antes de usarlo.</p></article>
+                <article class="example-card"><b>Plan anual</b><p>Tu hoja de ruta personal para seguir aplicando IA mes a mes.</p></article>
+              </div>
+              <div class="flow">—Directo→ &nbsp; —Tareas→ &nbsp; —Tutoriales→ &nbsp; —Revisión→ &nbsp; Integración</div>
+              <div class="profile" style="margin-top:18px;background:#fff">
+                <strong>José Aserraf Cohén</strong><br>
+                <span class="muted">Logopeda · Formador en IA aplicada</span>
+                <div class="muted" style="margin-top:8px;font-size:14px">Colegio de Logopedas de Extremadura · Propuesta formativa · IA aplicada a logopedia · 2026</div>
+              </div>
+            </div>
+            <aside class="closing-aside">
+              <div class="closing-grid">
+                <div class="closing-card"><b>3</b><span>cursos durante el año</span></div>
+                <div class="closing-card"><b>3</b><span>cursos coordinados</span></div>
+                <div class="closing-card"><b>6h</b><span>por cada curso</span></div>
+                <div class="closing-card"><b>18h</b><span>recorrido anual</span></div>
+              </div>
+              <p class="muted" style="font-size:14px;line-height:1.45">Durante todo el año tendrás directos grabados, tareas guiadas y revisión para avanzar a tu ritmo y sin quedarte atrás.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="slide" data-title="Ponente">
+          <div class="speaker">
+            <div>
+              <div class="photo"><img src="./assets/ponente.jpg" alt="José Aserraf Cohén"></div>
+              <div class="pill2">PONENTE</div>
+              <h2 class="name">José Aserraf Cohén</h2>
+              <div class="role">Logopeda · Formador en IA aplicada</div>
+              <p class="bio">Todo el contenido está creado desde casos reales de consulta y aula, explicado de forma clara para profesionales que quieren resultados prácticos.</p>
+            </div>
+            <div>
+              <div class="profile"><h4>PERFIL PROFESIONAL</h4><ul><li>Logopeda en ejercicio clínico</li><li>Formador especializado en IA aplicada a la salud</li><li>Experiencia en formación universitaria y profesional continua</li><li>Ponente en congresos de logopedia e innovación educativa</li></ul></div>
+              <blockquote>«La inteligencia artificial no evalúa al paciente. Apoya al profesional. Esta distinción no es semántica: es el fundamento ético de su uso en logopedia.»</blockquote>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bottombar">
+      <div class="progress" id="progress">1 / 6</div>
+      <div class="controls">
+        <button class="ctrl" id="prev">← Anterior</button>
+        <button class="ctrl" id="next">Siguiente →</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const slidesEl = document.getElementById('slides');
+    const slideEls = Array.from(document.querySelectorAll('.slide'));
+    const tabsEl = document.getElementById('tabs');
+    const progressEl = document.getElementById('progress');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let index = 0;
+
+    slideEls.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'tab' + (i === 0 ? ' active' : '');
+      b.textContent = s.dataset.title;
+      b.addEventListener('click', () => go(i));
+      tabsEl.appendChild(b);
+    });
+
+    const tabEls = Array.from(document.querySelectorAll('.tab'));
+    function render() {
+      slidesEl.style.transform = `translateX(${-index * 100}%)`;
+      tabEls.forEach((t,i)=>t.classList.toggle('active', i===index));
+      progressEl.textContent = `${index + 1} / ${slideEls.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slideEls.length - 1;
+      prevBtn.style.opacity = prevBtn.disabled ? .45 : 1;
+      nextBtn.style.opacity = nextBtn.disabled ? .45 : 1;
+    }
+    function go(i){ index = Math.max(0, Math.min(slideEls.length - 1, i)); render(); }
+
+    prevBtn.addEventListener('click', ()=>go(index - 1));
+    nextBtn.addEventListener('click', ()=>go(index + 1));
+    document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', ()=>go(Number(b.dataset.go))));
+
+    const caseButtons = Array.from(document.querySelectorAll('.switch-btn'));
+    const casePanels = Array.from(document.querySelectorAll('.switch-panel'));
+    caseButtons.forEach((btn)=>{
+      btn.addEventListener('click', ()=>{
+        const idx = btn.dataset.case;
+        caseButtons.forEach((b)=>b.classList.remove('active'));
+        casePanels.forEach((p)=>p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.querySelector(`.switch-panel[data-panel="${idx}"]`);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    window.addEventListener('keydown', (e)=>{
+      if (e.key === 'ArrowRight') go(index + 1);
+      if (e.key === 'ArrowLeft') go(index - 1);
+    });
+
+    let touchStartX = 0;
+    document.querySelector('.viewport').addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].clientX; }, {passive:true});
+    document.querySelector('.viewport').addEventListener('touchend', (e)=>{
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (dx < -50) go(index + 1);
+      if (dx > 50) go(index - 1);
+    }, {passive:true});
+
+    render();
+  </script>
+</body>
+</html>
